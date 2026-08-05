@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Recruiter Dashboard - CampusATdesk{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>Recruiter Dashboard</h1>
+</div>
+
+{% if not current_user.company_id %}
+<div class="alert-warning">No company assigned. Please wait for an Admin to assign you a company before you can post jobs.</div>
+{% endif %}
+
+<div class="dashboard-grid">
+    <div class="stat-card">
+        <h3>Posted Jobs</h3>
+        <div class="value">{{ jobs_count }}</div>
+        <a href="{{ url_for('recruiter.jobs') }}" class="card-link">View Jobs &rarr;</a>
+    </div>
+    <div class="stat-card">
+        <h3>Applications</h3>
+        <div class="value">{{ apps_count }}</div>
+        <a href="{{ url_for('recruiter.applications') }}" class="card-link">View Applications &rarr;</a>
+    </div>
+</div>
+
+<div class="quick-links">
+    <h3>Quick Links</h3>
+    <ul>
+        <li><a href="{{ url_for('recruiter.jobs') }}">Jobs</a></li>
+        <li><a href="{{ url_for('recruiter.applications') }}">Applications</a></li>
+    </ul>
+</div>
+{% endblock %}

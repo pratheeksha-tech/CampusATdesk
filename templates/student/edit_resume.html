@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Edit Resume - CampusATdesk{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>Edit Resume</h1>
+</div>
+
+<div class="form-card">
+    <h2>Update Resume for "{{ application.job.title }}"</h2>
+    <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Current resume: {{ application.resume_path }}</p>
+    <form method="POST" action="{{ url_for('student.edit_resume', application_id=application.id) }}" enctype="multipart/form-data">
+        <div class="form-group">
+            <label for="resume">Upload New Resume (PDF only, Max 5MB)</label>
+            <input type="file" id="resume" name="resume" accept="application/pdf" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Update Resume</button>
+    </form>
+</div>
+
+<a href="{{ url_for('student.my_applications') }}" class="back-link">&larr; Back to My Applications</a>
+{% endblock %}

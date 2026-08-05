@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Add Recruiter - CampusATdesk{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>Add Recruiter</h1>
+</div>
+<div class="form-card">
+    <form method="POST" action="{{ url_for('admin.add_recruiter') }}">
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" class="form-control" required>
+        </div>
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" class="form-control" required>
+        </div>
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" class="form-control" required>
+        </div>
+        <div class="form-group">
+            <label for="confirm_password">Confirm Password</label>
+            <input type="password" id="confirm_password" name="confirm_password" class="form-control" required>
+        </div>
+        <div class="form-group">
+            <label for="company_id">Company</label>
+            <select id="company_id" name="company_id" class="form-control">
+                <option value="">-- No Company --</option>
+                {% for comp in companies %}
+                <option value="{{ comp.id }}">{{ comp.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Create</button>
+    </form>
+</div>
+<a href="{{ url_for('admin.recruiters') }}" class="back-link">&larr; Back to Recruiters</a>
+{% endblock %}

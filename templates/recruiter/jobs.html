@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}My Jobs - CampusATdesk{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>Posted Jobs</h1>
+    <a href="{{ url_for('recruiter.create_job') }}" class="btn btn-primary">Create Job</a>
+</div>
+<div class="table-card">
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Location</th>
+                    <th>Created</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for job in jobs %}
+                <tr>
+                    <td>{{ job.id }}</td>
+                    <td>{{ job.title }}</td>
+                    <td>{{ job.category.name }}</td>
+                    <td>{{ job.location }}</td>
+                    <td>{{ job.created_at.strftime('%Y-%m-%d') }}</td>
+                    <td class="table-actions">
+                        <a href="{{ url_for('recruiter.applicants', job_id=job.id) }}">Applicants</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6" class="empty-state"><p>No jobs posted yet.</p></td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+<a href="{{ url_for('recruiter.dashboard') }}" class="back-link">&larr; Back to Dashboard</a>
+{% endblock %}

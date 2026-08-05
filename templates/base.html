@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CampusATdesk{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <a href="{{ url_for('index') }}" class="brand">Campus<span style="color:#4f8ef7">AT</span>desk</a>
+            <ul class="nav-links">
+                {% if not current_user.is_authenticated %}
+                    <li><a href="{{ url_for('index') }}">Home</a></li>
+                    <li><a href="{{ url_for('auth.login') }}" class="btn btn-login btn-sm">Login</a></li>
+                    <li><a href="{{ url_for('auth.register') }}" class="btn btn-register btn-sm">Register</a></li>
+                {% else %}
+                    {% if current_user.role == 'admin' %}
+                        <li><a href="{{ url_for('admin.dashboard') }}">Dashboard</a></li>
+                        <li><a href="{{ url_for('admin.users') }}">Users</a></li>
+                        <li><a href="{{ url_for('admin.companies') }}">Companies</a></li>
+                        <li><a href="{{ url_for('admin.recruiters') }}">Recruiters</a></li>
+                        <li><a href="{{ url_for('admin.students') }}">Students</a></li>
+                        <li><a href="{{ url_for('admin.categories') }}">Categories</a></li>
+                    {% elif current_user.role == 'recruiter' %}
+                        <li><a href="{{ url_for('recruiter.dashboard') }}">Dashboard</a></li>
+                        <li><a href="{{ url_for('recruiter.jobs') }}">Jobs</a></li>
+                        <li><a href="{{ url_for('recruiter.applications') }}">Applications</a></li>
+                    {% elif current_user.role == 'student' %}
+                        <li><a href="{{ url_for('student.dashboard') }}">Dashboard</a></li>
+                        <li><a href="{{ url_for('student.browse_jobs') }}">Browse Jobs</a></li>
+                        <li><a href="{{ url_for('student.my_applications') }}">My Applications</a></li>
+                    {% endif %}
+                    <li><a href="{{ url_for('auth.logout') }}" class="btn btn-outline btn-sm">Logout</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+
+    <div class="flash-container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash-message flash-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="{{ url_for('index') }}" class="brand">Campus<span style="color:#4f8ef7">AT</span>desk</a>
+                <p style="margin-top: 1rem; font-size: 0.9rem;">Connecting campus talent with top recruiters worldwide.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <a href="{{ url_for('index') }}">Home</a>
+                <a href="{{ url_for('auth.login') }}">Login</a>
+                <a href="{{ url_for('auth.register') }}">Register</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 CampusATdesk. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Auto-hide flash messages after 3 seconds
+        setTimeout(function() {
+            const flashContainer = document.querySelector('.flash-container');
+            if (flashContainer) {
+                const messages = flashContainer.querySelectorAll('.flash-message');
+                messages.forEach(msg => {
+                    msg.style.opacity = '0';
+                    setTimeout(() => msg.remove(), 500);
+                });
+            }
+        }, 3000);
+    </script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}{{ job.title }} - CampusATdesk{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>{{ job.title }}</h1>
+</div>
+
+<div class="profile-card">
+    <div class="profile-item">
+        <span class="profile-label">Company</span>
+        <span class="profile-value">{{ job.recruiter.company.name if job.recruiter.company else 'N/A' }}</span>
+    </div>
+    <div class="profile-item">
+        <span class="profile-label">Location</span>
+        <span class="profile-value">{{ job.location }}</span>
+    </div>
+    <div class="profile-item">
+        <span class="profile-label">Job Type</span>
+        <span class="profile-value">{{ job.job_type }}</span>
+    </div>
+    <div class="profile-item">
+        <span class="profile-label">Category</span>
+        <span class="profile-value">{{ job.category.name }}</span>
+    </div>
+    <div class="profile-item">
+        <span class="profile-label">Skills</span>
+        <span class="profile-value">{{ job.required_skills }}</span>
+    </div>
+</div>
+
+<div class="card" style="margin-bottom: 1.5rem;">
+    <h3 style="margin-bottom: 0.75rem; color: var(--navy);">Description</h3>
+    <p style="line-height: 1.7; color: var(--text-muted); white-space: pre-wrap;">{{ job.description }}</p>
+</div>
+
+{% if application %}
+<div class="alert-warning">
+    You have already applied for this job. Status: <strong>{{ application.status }}</strong>
+</div>
+{% else %}
+<div class="form-card">
+    <h2>Apply for this Job</h2>
+    <form method="POST" action="{{ url_for('student.job_detail', job_id=job.id) }}" enctype="multipart/form-data">
+        <div class="form-group">
+            <label>Upload Resume (PDF, Max 5MB)</label>
+            <input type="file" name="resume" accept="application/pdf" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Submit Application</button>
+    </form>
+</div>
+{% endif %}
+
+<a href="{{ url_for('student.browse_jobs') }}" class="back-link">&larr; Back to Jobs</a>
+{% endblock %}

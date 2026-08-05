@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Recruiters - CampusATdesk{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>Recruiters</h1>
+    <a href="{{ url_for('admin.add_recruiter') }}" class="btn btn-primary">Add Recruiter</a>
+</div>
+<div class="table-card">
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Company</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for rec in recruiters %}
+                <tr>
+                    <td>{{ rec.id }}</td>
+                    <td>{{ rec.username }}</td>
+                    <td>{{ rec.email }}</td>
+                    <td>{{ rec.company.name if rec.company else 'Not Assigned' }}</td>
+                    <td><span class="badge {% if rec.status == 'Active' %}badge-success{% else %}badge-danger{% endif %}">{{ rec.status }}</span></td>
+                    <td>{{ rec.created_at.strftime('%Y-%m-%d') }}</td>
+                    <td class="table-actions">
+                        <a href="{{ url_for('admin.edit_recruiter', id=rec.id) }}">Edit</a>
+                        {% if rec.status == 'Active' %}
+                        <form method="POST" action="{{ url_for('admin.deactivate_recruiter', id=rec.id) }}" style="display:inline;">
+                            <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Deactivate this recruiter?')">Deactivate</button>
+                        </form>
+                        {% else %}
+                        <form method="POST" action="{{ url_for('admin.activate_recruiter', id=rec.id) }}" style="display:inline;">
+                            <button type="submit" class="btn btn-primary btn-sm">Activate</button>
+                        </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="7" class="empty-state"><p>No recruiters found.</p></td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+<a href="{{ url_for('admin.dashboard') }}" class="back-link">&larr; Back to Dashboard</a>
+{% endblock %}

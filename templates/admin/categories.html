@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Categories - CampusATdesk{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>Categories</h1>
+    <a href="{{ url_for('admin.add_category') }}" class="btn btn-primary">Add Category</a>
+</div>
+<div class="table-card">
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cat in categories %}
+                <tr>
+                    <td>{{ cat.id }}</td>
+                    <td>{{ cat.name }}</td>
+                    <td class="table-actions">
+                        <a href="{{ url_for('admin.view_category', id=cat.id) }}">View</a>
+                        <a href="{{ url_for('admin.edit_category', id=cat.id) }}">Edit</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="3" class="empty-state"><p>No categories found.</p></td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+<a href="{{ url_for('admin.dashboard') }}" class="back-link">&larr; Back to Dashboard</a>
+{% endblock %}

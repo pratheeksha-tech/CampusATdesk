@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Applicants - {{ job.title }} - CampusATdesk{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>Applicants for "{{ job.title }}"</h1>
+</div>
+<div class="table-card">
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Student</th>
+                    <th>Email</th>
+                    <th>Applied Date</th>
+                    <th>Status</th>
+                    <th>Resume</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for app in applications %}
+                <tr>
+                    <td>{{ app.id }}</td>
+                    <td>{{ app.student.username }}</td>
+                    <td>{{ app.student.email }}</td>
+                    <td>{{ app.applied_at.strftime('%Y-%m-%d') }}</td>
+                    <td><span class="badge {% if app.status == 'Withdrawn' %}badge-danger{% else %}badge-info{% endif %}">{{ app.status }}</span></td>
+                    <td>
+                        {% if app.status != 'Withdrawn' %}
+                        <a href="{{ url_for('static', filename='uploads/resumes/' ~ app.resume_path) }}" target="_blank">View</a>
+                        {% else %}
+                        <span style="color: var(--text-muted);">-</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6" class="empty-state"><p>No Applicants Yet</p></td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+<a href="{{ url_for('recruiter.jobs') }}" class="back-link">&larr; Back to Jobs</a>
+{% endblock %}

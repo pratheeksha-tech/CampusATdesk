@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Student Dashboard - CampusATdesk{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>Student Dashboard</h1>
+</div>
+
+<div class="profile-card">
+    <h3>My Profile</h3>
+    <div class="profile-item">
+        <span class="profile-label">ID</span>
+        <span class="profile-value">{{ current_user.id }}</span>
+    </div>
+    <div class="profile-item">
+        <span class="profile-label">Username</span>
+        <span class="profile-value">{{ current_user.username }}</span>
+    </div>
+    <div class="profile-item">
+        <span class="profile-label">Email</span>
+        <span class="profile-value">{{ current_user.email }}</span>
+    </div>
+    <div class="profile-item">
+        <span class="profile-label">Created</span>
+        <span class="profile-value">{{ current_user.created_at.strftime('%Y-%m-%d') }}</span>
+    </div>
+</div>
+
+<div class="dashboard-grid">
+    <div class="stat-card">
+        <h3>My Applications</h3>
+        <div class="value">{{ applications_count }}</div>
+        <a href="{{ url_for('student.my_applications') }}" class="card-link">View Applications &rarr;</a>
+    </div>
+</div>
+
+<div class="quick-links">
+    <h3>Quick Links</h3>
+    <ul>
+        <li><a href="{{ url_for('student.my_applications') }}">View Applications</a></li>
+        <li><a href="{{ url_for('student.browse_jobs') }}">Browse Jobs by Category</a></li>
+    </ul>
+</div>
+{% endblock %}

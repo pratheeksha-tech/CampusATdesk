@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}My Applications - CampusATdesk{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>My Applications</h1>
+</div>
+<div class="table-card">
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>Job Title</th>
+                    <th>Company</th>
+                    <th>Status</th>
+                    <th>Applied Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for app in applications %}
+                <tr>
+                    <td>{{ app.job.title }}</td>
+                    <td>{{ app.job.recruiter.company.name if app.job.recruiter.company else 'N/A' }}</td>
+                    <td><span class="badge {% if app.status == 'Applied' %}badge-info{% elif app.status == 'Withdrawn' %}badge-danger{% else %}badge-success{% endif %}">{{ app.status }}</span></td>
+                    <td>{{ app.applied_at.strftime('%Y-%m-%d') }}</td>
+                    <td>
+                        {% if app.status == 'Applied' %}
+                        <a href="{{ url_for('student.edit_resume', application_id=app.id) }}" class="btn-edit-resume">Edit Resume</a>
+                        <form method="POST" action="{{ url_for('student.withdraw_application', app_id=app.id) }}" style="display:inline;">
+                            <button type="submit" class="btn-withdraw" onclick="return confirm('Withdraw this application?')">Withdraw</button>
+                        </form>
+                        {% else %}
+                        <span style="color: var(--text-muted);">{{ app.status }}</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="5" class="empty-state"><p>You have not applied for any jobs yet.</p></td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+<a href="{{ url_for('student.dashboard') }}" class="back-link">&larr; Back to Dashboard</a>
+{% endblock %}

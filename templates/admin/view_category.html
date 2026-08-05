@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}View Category - CampusATdesk{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>Category Details</h1>
+</div>
+<div class="profile-card">
+    <div class="profile-item">
+        <span class="profile-label">ID</span>
+        <span class="profile-value">{{ category.id }}</span>
+    </div>
+    <div class="profile-item">
+        <span class="profile-label">Name</span>
+        <span class="profile-value">{{ category.name }}</span>
+    </div>
+</div>
+<div style="display: flex; gap: 1rem;">
+    <a href="{{ url_for('admin.edit_category', id=category.id) }}" class="btn btn-primary btn-sm">Edit</a>
+    <a href="{{ url_for('admin.categories') }}" class="back-link" style="margin-top: 0;">&larr; Back to Categories</a>
+</div>
+{% endblock %}

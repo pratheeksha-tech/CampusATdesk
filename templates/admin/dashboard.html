@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard - CampusATdesk{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>Admin Dashboard</h1>
+</div>
+
+<div class="dashboard-grid">
+    <div class="stat-card">
+        <h3>Total Users</h3>
+        <div class="value">{{ total_users }}</div>
+        <a href="{{ url_for('admin.users') }}" class="card-link">View &rarr;</a>
+    </div>
+    <div class="stat-card">
+        <h3>Recruiters</h3>
+        <div class="value">{{ total_recruiters }}</div>
+        <a href="{{ url_for('admin.recruiters') }}" class="card-link">View &rarr;</a>
+    </div>
+    <div class="stat-card">
+        <h3>Students</h3>
+        <div class="value">{{ total_students }}</div>
+        <a href="{{ url_for('admin.students') }}" class="card-link">View &rarr;</a>
+    </div>
+    <div class="stat-card">
+        <h3>Total Jobs</h3>
+        <div class="value">{{ total_jobs }}</div>
+    </div>
+    <div class="stat-card">
+        <h3>Companies</h3>
+        <div class="value">{{ total_companies }}</div>
+        <a href="{{ url_for('admin.companies') }}" class="card-link">View &rarr;</a>
+    </div>
+    <div class="stat-card">
+        <h3>Categories</h3>
+        <div class="value">{{ total_categories }}</div>
+        <a href="{{ url_for('admin.categories') }}" class="card-link">View &rarr;</a>
+    </div>
+</div>
+
+<div class="quick-links">
+    <h3>Quick Links</h3>
+    <ul>
+        <li><a href="{{ url_for('admin.users') }}">All Users</a></li>
+        <li><a href="{{ url_for('admin.recruiters') }}">Recruiters</a></li>
+        <li><a href="{{ url_for('admin.students') }}">Students</a></li>
+        <li><a href="{{ url_for('admin.companies') }}">Companies</a></li>
+        <li><a href="{{ url_for('admin.categories') }}">Categories</a></li>
+    </ul>
+</div>
+{% endblock %}

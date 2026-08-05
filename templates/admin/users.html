@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}All Users - CampusATdesk{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>All Users</h1>
+</div>
+<div class="table-card">
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Created</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user.id }}</td>
+                    <td>{{ user.username }}</td>
+                    <td>{{ user.email }}</td>
+                    <td><span class="badge {% if user.role == 'admin' %}badge-danger{% elif user.role == 'recruiter' %}badge-info{% else %}badge-success{% endif %}">{{ user.role|capitalize }}</span></td>
+                    <td>{{ user.created_at.strftime('%Y-%m-%d') }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="5" class="empty-state"><p>No users found.</p></td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+<a href="{{ url_for('admin.dashboard') }}" class="back-link">&larr; Back to Dashboard</a>
+{% endblock %}

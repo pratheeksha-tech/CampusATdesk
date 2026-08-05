@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Edit Recruiter - CampusATdesk{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>Edit Recruiter: {{ recruiter.username }}</h1>
+</div>
+<div class="form-card">
+    <form method="POST" action="{{ url_for('admin.edit_recruiter', id=recruiter.id) }}">
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" class="form-control" value="{{ recruiter.username }}" required>
+        </div>
+        <div class="form-group">
+            <label for="company_id">Company</label>
+            <select id="company_id" name="company_id" class="form-control">
+                <option value="">-- No Company --</option>
+                {% for comp in companies %}
+                <option value="{{ comp.id }}" {% if recruiter.company_id == comp.id %}selected{% endif %}>{{ comp.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Update</button>
+    </form>
+</div>
+<a href="{{ url_for('admin.recruiters') }}" class="back-link">&larr; Back to Recruiters</a>
+{% endblock %}
